@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happyy Birthdayy bububss akuu</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(150deg, #fff0f5 0%, #f3e8ff 50%, #e0f2fe 100%);
+      color: #2b2d42;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Efek bunga bermekaran saat amplop diklik */
+    .bunga-mekar {
+      position: fixed;
+      font-size: 26px;
+      pointer-events: none;
+      z-index: 50;
+      transform: translate(-50%, -50%) scale(0.2);
+      opacity: 1;
+      animation: mekarKeluar 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes mekarKeluar {
+      0% {
+        transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+        opacity: 1;
+      }
+      70% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    .container {
+      max-width: 540px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Amplop Pembuka */
+    .amplop-box {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 14px 35px rgba(190, 24, 93, 0.12);
+      border: 1px solid #fbcfe8;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .amplop-box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(190, 24, 93, 0.18);
+    }
+
+    .ikon-surat {
+      font-size: 56px;
+      display: inline-block;
+      margin-bottom: 12px;
+      animation: goyangHalus 2.4s ease-in-out infinite;
+    }
+
+    @keyframes goyangHalus {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    .amplop-judul {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: #be185d;
+    }
+
+    .amplop-petunjuk {
+      margin: 0;
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    /* Lembaran Kertas Setelah Amplop Dibuka */
+    #kertas-surat {
+      display: none;
+      animation: munculHalus 0.75s ease forwards;
+    }
+
+    @keyframes munculHalus {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .kertas {
+      background: #fffdf9;
+      border-radius: 18px;
+      padding: 28px 22px;
+      box-shadow:
+        0 14px 32px rgba(15, 23, 42, 0.08),
+        inset 0 0 0 1px #f3e5f5;
+      border-top: 6px solid #ec4899;
+      position: relative;
+    }
+
+    .indikator-halaman {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #9d174d;
+      margin-bottom: 16px;
+      letter-spacing: 0.4px;
+    }
+
+    .halaman {
+      display: none;
+      animation: gantiHalaman 0.35s ease;
+    }
+
+    .halaman.aktif {
+      display: block;
+    }
+
+    @keyframes gantiHalaman {
+      from { opacity: 0; transform: translateX(8px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Pemutar Lagu */
+    .music-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fdf2f8;
+      border: 1px solid #fbcfe8;
+      padding: 11px 15px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+
+    .music-info {
+      text-align: left;
+      line-height: 1.35;
+    }
+
+    .music-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #9d174d;
+    }
+
+    .music-artist {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .btn-play {
+      border: none;
+      background: #be185d;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-play:hover {
+      background: #9d174d;
+    }
+
+    /* Halaman 1: Judul Surat */
+    .halaman-1-box {
+      text-align: center;
+      padding: 26px 12px 18px;
+    }
+
+    .judul-surat { selamat ulang tahunn bububss akuu
+      margin: 0 0 12px;
+      font-size: 27px;
+      line-height: 1.3;
+      color: #be185d;
+    }
+    .subjudul-surat {
+      margin: 0;
+      font-size: 14.5px;
+      color: #6b7280;
+      line-height: 1.6;
+    }
+
+    /* Halaman 2: Ucapan Ultah & Long Text */
+    .ucapan-ultah-judul {
+      margin: 0 0 12px;
+      font-size: 22px;
+      color: #be185d;
+    }
+
+    .long-text {haiiiiiiii bububssss akuu sayangggggggkuu selatttttttt ulanggggggg tahunnnnnn sayanggggggkuuuuuu cintahhhhh kuuuuuuu duniannnn kuuuu bayiiiiiiii kecillllll kuuuu priiincesssssss kecillllll kuuuuuuu udahhhhh tahunnnnn niieee yeeee ?!?! wishhhh u allll thee best yawww semogaaaa citaaaa citaaaa yangggg sayanggggg iginnnkannnnn bisaaaa terujudddd yaaaa,panjangggg umurrrrr sehattt selaluuuuu annddd berbaktiiii kepadaaaa oranggggg. tuaaaa,aminnnnn semagattttttt terusssss yaaaaa,jagannnnnn pernahhhhh putussss asahhhhh untukkkkkk megerjarrrr mipiannnn sayangggggg akuuuuu selaluuuuu dukunggg anddd supporrrrr sayanggggg,semogahhhhh diii umurrrrrr iniiiii sayanggg keberkahann penuuuu buatttttt sayanggggg jagannnnn lupaaaaa bersyukurrrrrr yaaaaaaa
+terimahkasiiiii udaaaa mauuu sabarrrr samaaaa akuuuuu,makasiiii jugaaaaa udaaa sayangggggg keeeee akuuuu heheheeeee semogaaaaa tahunnnn iniiii akannn lebihhh baikkkkk dariiiiii sayangggggg sebelumnyaaaaa sayanggggg bisaaaaa menjadiiiii oranggggg yangggg suksesssss orangggg yanggg bisaaaaa membaggakannnn orangggg tuaaaaa pokonyaaaaa akuuuu selaluuuuu dua'innn yangggg terbaikkkk buattttt sayanggggg hppyy bitrahdayyyy yaaa,imm soo prouddd off uu hadiaaanyaaaa besooo kaloooo ketemuuu sekaliiii
+lagiiiii hppyyyyy bitrhdayyyy semagatttttt terusssss buattt ngejalaninnnn hariinyaaaaa,iwalayss supportt u,semugaaaaa jugaaaa akuuuu bisaaa nemaninnnn sayanggggg terusssss diiii theee nexttt birthdayyy okeeeeiiiii cantikkkkkk loveee u moreee princesssss kecillllkuuuuu
+
+      background: #fffafc;
+      border-left: 4px solid #ec4899;
+      padding: 15px 16px;
+      border-radius: 10px;
+      line-height: 1.75;
+      font-size: 15px;
+      color: #374151;
+    }
+
+    .long-text p {
+      margin: 0 0 12px;
+    }
+
+    .long-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Halaman 3: Foto, Teks Tambahan & Penutup Buket Bunga */
+    .foto-box {
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .foto-box.img { 
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .caption-foto {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #6b7280;
+      font-style: italic;
+    }
+
+    .teks-tambahan {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      padding: 15px 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      line-height: 1.65;
+      font-size: 14.5px;
+      color: #374151;
+    }
+
+    .teks-tambahan h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      color: #6d28d9;
+    }
+
+    .teks-tambahan p {
+      margin: 0;
+    }
+
+    .penutup-buket {
+      text-align: center;
+      padding: 18px 12px 4px;
+      border-top: 1px dashed #f9a8d4;
+    }
+
+    .buket-visual {
+      font-size: 56px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      animation: melayangBuket 3s ease-in-out infinite;
+    }
+
+    @keyframes melayangBuket {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .penutup-teks {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #be185d;
+    }
+
+    .penutup-catatan {
+      margin: 5px 0 0;
+      font-size: 12.5px;
+      color: #6b7280;
+    }
+
+    /* Navigasi Halaman */
+    .navigasi {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #f3e8ff;
+    }
+
+    .btn-nav {
+      border: none;
+      background: #fbcfe8;
+      color: #831843;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      background: #f9a8d4;
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-next {
+      background: #be185d;
+      color: #ffffff;
+    }
+
+    .btn-next:hover:not(:disabled) {
+      background: #9d174d;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Audio untuk masing-masing halaman -->
+  <audio id="audioHal1" loop preload="auto">
+    <source src="Semua Aku Dirayakan.mp3" type="audio/mpeg" />
+  </audio>
+  <audio id="audioHal2" loop preload="auto">
+    <source src="Semua Aku Dirayakan.mp3" type="audio/mpeg" />
+  </audio>
+  <audio id="audioHal3" loop preload="auto">
+    <source src="Semua Aku Dirayakan.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="container">
+    <!-- Amplop Pembuka -->
+    <div id="pembukaan-surat" class="amplop-box" onclick="bukaAmplop(event)">
+      <div class="ikon-surat">✉️</div>
+      <h2 class="amplop-judul">Buka Amplop Suratnya</h2>
+      <p class="amplop-petunjuk">Klik di sini untuk membuka lembaran surat &amp; efek bunga mekar</p>
+    </div>
+
+    <!-- Lembaran Kertas 3 Halaman -->
+    <div id="kertas-surat">
+      <div class="kertas">
+        <div class="indikator-halaman">
+          <span>Lembaran Surat</span>
+          <span id="labelHalaman">Halaman 1 / 3</span>
+        </div>
+
+        <!-- HALAMAN 1: Lagu & Judul Surat -->
+        <section class="halaman aktif" id="halaman-1">
+          <div class="music-bar">
+            <div class="music-info">
+              <div class="music-title">Semua Aku Dirayakan</div>
+              <div class="music-artist">Nadin Amizah</div>
+            </div>
+            <button type="button" class="btn-play" id="btnPlay1" onclick="toggleAudio(1)">
+              ▶️ Play Lagu
+            </button>
+          </div>
+
+          <div class="halaman-1-box">
+            <h1 class="judul-surat">Happyy Birthdayy bububss akuu</h1>
+            <p class="subjudul-surat">
+              [Untukk bububss akuu yangg palinggg akuu cayankk cayankk bangettt.]
+            </p>
+          </div>
+        </section>
+
+        <!-- HALAMAN 2: Lagu, Ucapan Ultah & Long Text -->
+        <section class="halaman" id="halaman-2">
+          <div class="music-bar">
+            <div class="music-info">
+              <div class="music-title">Semua Aku Dirayakan</div>
+              <div class="music-artist">Nadin Amizah</div>
+            </div>
+            <button type="button" class="btn-play" id="btnPlay2" onclick="toggleAudio(2)">
+              ▶️ Play Lagu
+            </button>
+          </div>
+
+          <h2 class="ucapan-ultah-judul">Selamat Ulang Tahun!</h2>
+          <div class="long-text">
+            <p>
+              [haiiiiiiii bububsss ayanggggggg selatttttttt ulanggggggg tahunnnnnn sayanggggggkuuuuuu cintahhhhh kuuuuuuu duniannnn kuuuu bayiiiiiiii kecillllll kuuuu priiincesssssss kecillllll kuuuuuuu udahhhhh tahunnnnn niieee yeeee ?!?! wishhhh u allll thee best yawww semogaaaa citaaaa citaaaa yangggg sayanggggg iginnnkannnnn bisaaaa terujudddd yaaaa,panjangggg umurrrrr sehattt selaluuuuu annddd berbaktiiii kepadaaaa oranggggg. tuaaaa,aminnnnn semagattttttt terusssss yaaaaa,jagannnnnn pernahhhhh putussss asahhhhh untukkkkkk megerjarrrr mipiannnn sayangggggg akuuuuu selaluuuuu dukunggg anddd supporrrrr sayanggggg,semogahhhhh diii umurrrrrr iniiiii sayanggg keberkahann penuuuu buatttttt sayanggggg jagannnnn lupaaaaa bersyukurrrrrr yaaaaaaa
+               terimahkasiiiii udaaaa mauuu sabarrrr samaaaa akuuuuu,makasiiii jugaaaaa udaaa sayangggggg keeeee akuuuu heheheeeee semogaaaaa tahunnnn iniiii akannn lebihhh baikkkkk dariiiiii sayangggggg sebelumnyaaaaa sayanggggg bisaaaaa menjadiiiii oranggggg yangggg suksesssss orangggg yanggg bisaaaaa membaggakannnn orangggg tuaaaaa pokonyaaaaa akuuuu selaluuuuu dua'innn yangggg terbaikkkk buattttt sayanggggg hppyy bitrahdayyyy yaaa,imm soo prouddd off uu hadiaaanyaaaa besooo kaloooo ketemuuu sekaliiii
+               lagiiiii hppyyyyy bitrhdayyyy semagatttttt terusssss buattt ngejalaninnnn hariinyaaaaa,iwalayss supportt u,semugaaaaa jugaaaa akuuuu bisaaa nemaninnnn sayanggggg terusssss diiii theee nexttt birthdayyy okeeeeiiiii cantikkkkkk loveee u moreee princesssss kecillllkuuuu 🤍🤍🤍💞💞💞🫂🫂🫂🤍🤍🤍🤍🤍🤍🤍🤍🫂🫂💞💞.]
+            </p>
+            <p>
+              [semogaa hubungann kitaa abadi dan tak pernah padam,dan untuk kamuu semoga kamuu tetap manjadii bintang dihatiku
+               maaff bububss cumaa bisaa inii inii akuu masii belajar ngooding jadii belumm terlalu baguss.]
+            </p>
+          </div>
+        </section>
+
+        <!-- HALAMAN 3: Foto, Teks Tambahan, Lagu & Penutup Buket Bunga -->
+        <section class="halaman" id="halaman-3">
+          <div class="music-bar">
+            <div class="music-info">
+              <div class="music-title">Semua Aku Dirayakan</div>
+              <div class="music-artist">Nadin Amizah</div>
+            </div>
+            <button type="button" class="btn-play" id="btnPlay3" onclick="toggleAudio(3)">
+              ▶️ Play Lagu
+            </button>
+          </div>
+
+          <div class="foto-box">
+            <img src="sfoto-kita1.jpg" alt="Foto Kita Bedua" />
+            <div class="caption-foto">[semoga kita bukan manusia yang tumbuh,sembuh,untuk sama sama menyakiti dengan hebat nantinya]</div>
+          </div>
+
+          <div class="teks-tambahan">
+            <h3>Teks Tambahan</h3>
+            <p>[Maaff jika aku buat susah bubss,dann akuu mintaa maaff jika aku kadang berlebihan pada kamu.]</p>
+          </div>
+
+          <div class="penutup-buket">
+            <div class="buket-visual" aria-label="Buket bunga">💐🌷🌸</div>
+            <p class="penutup-teks">Penutup buket bunga untukmu.</p>
+            <p class="penutup-catatan">[bububs kamu yang paling nyebelinn]</p>
+          </div>
+        </section>
+
+        <!-- Tombol Navigasi Antar Halaman -->
+        <div class="navigasi">
+          <button type="button" class="btn-nav" id="btnPrev" onclick="gantiHalaman(-1)" disabled>
+            ← Sebelumnya
+          </button>
+          <button type="button" class="btn-nav btn-next" id="btnNext" onclick="gantiHalaman(1)">
+            Selanjutnya →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pembukaanSurat = document.getElementById("pembukaan-surat");
+    const kertasSurat = document.getElementById("kertas-surat");
+    const labelHalaman = document.getElementById("labelHalaman");
+    const btnPrev = document.getElementById("btnPrev");
+    const btnNext = document.getElementById("btnNext");
+
+    const daftarAudio = {
+      1: { el: document.getElementById("audioHal1"), btn: document.getElementById("btnPlay1") },
+      2: { el: document.getElementById("audioHal2"), btn: document.getElementById("btnPlay2") },
+      3: { el: document.getElementById("audioHal3"), btn: document.getElementById("btnPlay3") }
+    };
+
+    let halamanAktif = 1;
+    const totalHalaman = 3;
+
+    function buatEfekBungaMekar(x, y) {
+  const daftarBunga = ["🌸", "🌷", "🌹", "🌺", "💐", "✨"];
+  const jumlahKelopak = 1000;
+  const jarakMaks = Math.max(window.innerWidth, window.innerHeight) * 0.85;
+
+  for (let i = 0; i < jumlahKelopak; i++) {
+    const kelopak = document.createElement("div");
+    kelopak.className = "bunga-mekar";
+    kelopak.textContent = daftarBunga[Math.floor(Math.random() * daftarBunga.length)];
+
+    const sudut = (Math.PI * 2 * i) / jumlahKelopak + (Math.random() * 0.4 - 0.2);
+    const jarak = 60 + Math.random() * jarakMaks;
+    const tx = Math.cos(sudut) * jarak + "px";
+    const ty = Math.sin(sudut) * jarak + "px";
+    const rot = (Math.random() * 180 - 90) + "deg";
+
+    kelopak.style.left = x + "px";
+    kelopak.style.top = y + "px";
+    kelopak.style.setProperty("--tx", tx);
+    kelopak.style.setProperty("--ty", ty);
+    kelopak.style.setProperty("--rot", rot);
+
+    document.body.appendChild(kelopak);
+
+    setTimeout(() => {
+      kelopak.remove();
+    }, 1350);
+  }
+}
+    function bukaAmplop(event) {
+      const rect = pembukaanSurat.getBoundingClientRect();
+      const x = event.clientX || rect.left + rect.width / 2;
+      const y = event.clientY || rect.top + rect.height / 2;
+
+      buatEfekBungaMekar(x, y);
+
+      pembukaanSurat.style.display = "none";
+      kertasSurat.style.display = "block";
+      putarkanAudioHalaman(1);
+    }
+
+    function hentikanSemuaAudio() {
+      Object.values(daftarAudio).forEach(({ el, btn }) => {
+        el.pause();
+        btn.textContent = "▶️ Play Lagu";
+      });
+    }
+    function putarkanAudioHalaman(noHal) {
+      hentikanSemuaAudio();
+      const target = daftarAudio[noHal];
+      if (!target) return;
+
+      target.el.play().then(() => {
+        target.btn.textContent = "⏸️ Pause Lagu";
+      }).catch(() => {
+        target.btn.textContent = "▶️ Play Lagu";
+      });
+    }
+
+    function toggleAudio(noHal) {
+      const target = daftarAudio[noHal];
+      if (!target) return;
+
+      if (target.el.paused) {
+        putarkanAudioHalaman(noHal);
+      } else {
+        target.el.pause();
+        target.btn.textContent = "▶️ Play Lagu";
+      }
+    }
+
+    function gantiHalaman(arah) {
+      const halamanBerikutnya = halamanAktif + arah;
+      if (halamanBerikutnya < 1 || halamanBerikutnya > totalHalaman) return;
+
+      document.getElementById(`halaman-${halamanAktif}`).classList.remove("aktif");
+      halamanAktif = halamanBerikutnya;
+      document.getElementById(`halaman-${halamanAktif}`).classList.add("aktif");
+
+      labelHalaman.textContent = `Halaman ${halamanAktif} / ${totalHalaman}`;
+      btnPrev.disabled = halamanAktif === 1;
+      btnNext.textContent = halamanAktif === totalHalaman ? "Selesai ✓" : "Selanjutnya →";
+      btnNext.disabled = halamanAktif === totalHalaman;
+
+      putarkanAudioHalaman(halamanAktif);
+    }
+  </script>
+</body>
+</html>
+ml>
+
+l>
+l>
+
+l>
+l>
+
+l>
+
